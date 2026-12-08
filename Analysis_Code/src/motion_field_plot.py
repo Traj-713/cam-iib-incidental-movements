@@ -21,9 +21,9 @@ plt.rcParams['ytick.labelsize'] = 20
 plt.rcParams['axes.titlesize'] = 20
 plt.rcParams['legend.fontsize'] = 20
 
-# Raw positions
-IDX_CB_X = 136 
-IDX_CB_Y = 137
+# # Raw positions
+# IDX_CB_X = 136 
+# IDX_CB_Y = 137
 
 # Displayed positions
 IDX_CB_X = 134
@@ -365,7 +365,7 @@ def _add_arena_overlay(ax):
 # ============================================================
 def plot_forcefield(
     dataset,
-    raw_cursor_position=True,
+    raw_cursor_position=False,
     number_of_grids=40,
     quiver_grids=15,
     mode='velocity',
@@ -385,6 +385,9 @@ def plot_forcefield(
     if raw_cursor_position:
         IDX_CB_X = 136 
         IDX_CB_Y = 137
+        print(IDX_CB_X)
+
+    # print(IDX_CB_X)
 
 
     conditions = {

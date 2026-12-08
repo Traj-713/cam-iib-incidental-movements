@@ -98,7 +98,7 @@ from typing import Any, Dict, List, Tuple
 # =============================================================================
 # CONFIG
 # =============================================================================
-RAW_DIR     = Path("data/MainData_RAW")
+# RAW_DIR     = Path("data/MainData_RAW")
 MASTER_FILE = Path("data/main_dataset.joblib")
 # =============================================================================
 
@@ -450,14 +450,13 @@ def print_summary(master: dict) -> None:
 
 
 
-def dataset_creator():
+def dataset_creator(RAW_DIR):
 
     print(f"Raw data  : {RAW_DIR}")
     print(f"Master    : {MASTER_FILE}\n")
 
     if not RAW_DIR.exists():
-        print(f"ERROR: raw data directory not found: {RAW_DIR}")
-        sys.exit(1)
+        raise FileNotFoundError(f"Raw data directory not found: {RAW_DIR}")
 
     master, n_ok, n_fail = {}, 0, 0
 
@@ -492,5 +491,5 @@ def dataset_creator():
 
 
 
-if __name__ == "__main__":
-    dataset_creator()
+# if __name__ == "__main__":
+#     dataset_creator()
