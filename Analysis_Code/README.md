@@ -18,11 +18,11 @@ pip install -r requirements.txt
 
 Open `analysis_pipeline.ipynb`  and change the `RAW_DIR` in **Configuration** to the path where the raw data folder is kept (available upon request).  Then, all the cells can be run. 
 
-Note: Blocks creating the motion pointclouds will take longer to run. Time can be reduced by increasing the `SUBSAMPLE` variable
+Note: Blocks creating the motion pointclouds will take longer to run. This time can be reduced by increasing the `SUBSAMPLE` variable.
 
 ## Differences from the report
 
-There a few minor differences in the reproduced figures from the report none of which change the findings.
+There are a few minor differences in the reproduced figures from the report none of which change the findings.
 - **Movement variance across trials (4.6.2):** the report excluded right-arm segments for all participants. The notebook correctly excludes the left arm for left-handed participants, so this figure differs slightly from the report.
 
 
