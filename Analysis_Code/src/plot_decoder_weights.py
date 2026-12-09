@@ -39,7 +39,7 @@ def extract_decoder(participant_obj, refit=False):
         print("MISSING DOMINANCE. ASSUMING RIGHT HANDED")
         dominance="r"
 
-    print(participant_obj['participant_id'])
+    # print(participant_obj['participant_id'])
 
     return model, scaler_x, scaler_y, body_mask, feat_mask, dominance
 

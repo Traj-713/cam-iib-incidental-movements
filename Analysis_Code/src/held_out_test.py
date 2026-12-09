@@ -49,7 +49,7 @@ import re
 def build_participant_files(
     root,
     exclude_noisy=True,
-    exclude_followup=False,
+    exclude_followup=True,
     exclude_suspicious=False,
 ):
     """
