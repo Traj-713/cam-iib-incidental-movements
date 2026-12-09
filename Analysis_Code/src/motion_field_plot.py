@@ -382,13 +382,9 @@ def plot_forcefield(
     save_path=None,
 ):
         
-    if raw_cursor_position:
-        IDX_CB_X = 136 
-        IDX_CB_Y = 137
-        print(IDX_CB_X)
-
-    # print(IDX_CB_X)
-
+    # if raw_cursor_position:
+    #     IDX_CB_X = 136 
+    #     IDX_CB_Y = 137
 
     conditions = {
         'Baseline': 'baseline',
