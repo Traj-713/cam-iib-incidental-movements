@@ -19,3 +19,5 @@ Each folder has its own README, `requirements.txt`. The analysis can be run with
 The analysis folder is nearly complete it just needs the pilot study section completed and a final read through 
 
 The experiment_code folder is still in progress
+
+Pictures and more explanation should be added to this top layer ReadME

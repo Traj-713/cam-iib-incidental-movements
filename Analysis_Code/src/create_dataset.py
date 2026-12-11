@@ -105,7 +105,7 @@ MASTER_FILE = Path("data/main_dataset.joblib")
 # Column indices
 IDX_TIMESTAMP      = 0
 IDX_CB_X           = 136
-IDX_CB_Y           = 137
+IDX_CB_Y           = 137            
 IDX_TARG_X         = 138
 IDX_TARG_Y         = 139
 IDX_TIME_TO_POP    = 142
