@@ -50,7 +50,7 @@ def receive_new_frame(data_dict):
 def receive_rigid_body_frame(new_id, position, rotation, shared_array):
     # print( "Received frame for rigid body", new_id," ",position," ",rotation )
     # In this example: rigid body 1 is the only one that exists, and it's the one we care about
-    if new_id == 348:
+    if new_id == 501:       # CHANGE THIS TO RigidBody STREAMING ID
         state = np.concatenate([np.asarray(rotation), np.asarray(position)])  # [qx,qy,qz,qw,x,y,z]
         print(state)
         shared_array[-1, :] = state   # last row

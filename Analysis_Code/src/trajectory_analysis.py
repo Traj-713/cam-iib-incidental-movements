@@ -24,7 +24,7 @@ DECODER_TRIAL_IDS  = {6, 8, 10, 12, 14}
 # Shared helpers
 # =============================================================================
 
-def _collect_distance_traces(trials, target_key="targets", skip_stuck=True,
+def _collect_distance_traces(trials, target_key="targets", skip_stuck=False,
                               pad=True, pad_to=600):
     """
     Walk a list of trials and return (all_t, all_dist, acq_times, n_targets).
