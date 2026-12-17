@@ -382,7 +382,7 @@ def plot_followup_strip(
 
 
 
-def build_error_dict(master_obj, error):
+def build_error_dict(master_obj, error, skip_stuck=False):
     """
     Returns a dict keyed by participant_id mapping to mean steady_state_error
     across all decoder trials, excluding stuck targets (flags['stuck'] == True).
@@ -397,7 +397,7 @@ def build_error_dict(master_obj, error):
             if trial["trial_id"] not in DECODER_TRIAL_IDS:
                 continue
             for target in trial["targets"]:
-                if target["flags"]["stuck"]:
+                if target["flags"]["stuck"] and skip_stuck:
                     continue
                 sse = target["metrics"][error]
                 if not np.isnan(sse):
@@ -418,10 +418,10 @@ def build_error_dict(master_obj, error):
 def plot_metric_scatter_sse(results, participant_set, ylabel, save_path=None,
                             show_labels=False, show_regression=True,
                             show_suspicious_colour=False, error="accumulated_error",
-                            outliers=None):
+                            outliers=None, skip_stuck=False):
 
     master_obj=participant_set
-    sse_dict  = build_error_dict(master_obj, error=error)
+    sse_dict  = build_error_dict(master_obj, error=error, skip_stuck=skip_stuck)
     prop_dict = build_prop_dict(master_obj)
     participants = list(results.keys())
     means = {p: np.mean(results[p]) for p in participants}

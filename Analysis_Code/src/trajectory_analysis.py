@@ -1449,6 +1449,8 @@ def plot_trial_progression_metrics_suspicious_vs_naive(
 
 
 
+
+
 # =============================================================================
 # Summary: print summary and significance of inputted data
 # =============================================================================
@@ -1753,3 +1755,7 @@ def print_numerical_summary(main_participants=None, suspicious_participants=None
 
     print(sig_sep)
     print("Values: median [IQR]  |  IQR = [25th, 75th percentile]")
+
+
+
+
