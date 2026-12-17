@@ -105,7 +105,9 @@ MASTER_FILE = Path("data/main_dataset.joblib")
 # Column indices
 IDX_TIMESTAMP      = 0
 IDX_CB_X           = 134
-IDX_CB_Y           = 135            
+IDX_CB_Y           = 135
+IDX_CB_X_RAW       = 136
+IDX_CB_Y_RAW       = 137              
 IDX_TARG_X         = 138
 IDX_TARG_Y         = 139
 IDX_TIME_TO_POP    = 142
@@ -205,11 +207,11 @@ def compute_target_metrics(
         "steady_state_error", "accumulated_error", "starting_error",
         "dial_in_time", "time_in_target", "overshoot",
     ]}
-
+    print("THIS IS NEW")
     t_rel    = distance_trace["t_rel"]
     distance = distance_trace["distance"]
 
-    if len(distance) == 0 or stuck:
+    if len(distance) == 0:
         return nan_result
 
     # LOCF pad to pad_to samples
@@ -228,6 +230,9 @@ def compute_target_metrics(
     dur                = t_padded[-1] - t_padded[0]
     accumulated_error  = float(np.trapezoid(excess, t_padded) / dur) if dur > 0 else np.nan
     starting_error     = float(dist_padded[0])
+
+    if stuck:
+        return {**nan_result, "accumulated_error": accumulated_error}
 
     inside   = distance < target_radius
     acquired = bool(np.any(inside))
@@ -308,9 +313,10 @@ def split_trial_into_targets(trial_data: np.ndarray, trial_start_global: int) ->
 
     for target_id, (s, e) in enumerate(find_contiguous_true_segments(valid_mask), start=1):
         td         = trial_data[s:e]
-        cursor_xy  = td[:, [IDX_CB_X, IDX_CB_Y]]
-        cursor_dist_from_centre = np.linalg.norm(CENTRE - cursor_xy, axis=1)
-        stuck = bool(np.mean(np.mean(cursor_dist_from_centre) >= RADIUS))
+        # cursor_xy  = td[:, [IDX_CB_X, IDX_CB_Y]]
+        cursor_xy_RAW  = td[:, [IDX_CB_X_RAW, IDX_CB_Y_RAW]]
+        cursor_dist_from_centre_RAW = np.linalg.norm(CENTRE - cursor_xy_RAW, axis=1)
+        stuck = bool(np.mean(np.mean(cursor_dist_from_centre_RAW) >= RADIUS))
         # stuck      = bool(np.mean(np.linalg.norm(np.array(CENTRE) - cursor_xy, axis=1) >= RADIUS))
         timestamps = td[:, IDX_TIMESTAMP]
         time_alive = td[:, IDX_TIME_TO_POP]

@@ -104,7 +104,7 @@ def _compute_summary(all_t, all_dist, use_median=True):
     return summary_t, summary_dist, p10, p90
 
 
-def _collect_condition(master_data, condition, target_key="targets", pad=True):
+def _collect_condition(master_data, condition, target_key="targets", pad=True, skip_stuck=False):
     """
     Collect all traces for one condition across all participants in master_data.
     Returns (all_t, all_dist, acq_times, n_targets).
@@ -112,7 +112,7 @@ def _collect_condition(master_data, condition, target_key="targets", pad=True):
     all_t, all_dist, acq_times, n_targets = [], [], [], 0
     for p in master_data.values():
         tg = _group_trials_by_control(p.get("trials", []))
-        t, d, aq, nt = _collect_distance_traces(tg[condition], target_key, pad=pad)
+        t, d, aq, nt = _collect_distance_traces(tg[condition], target_key, pad=pad, skip_stuck=skip_stuck)
         all_t.extend(t);  all_dist.extend(d)
         acq_times.extend(aq); n_targets += nt
     return all_t, all_dist, acq_times, n_targets
@@ -997,6 +997,7 @@ def plot_participant_piecewise_diagnostics(
     trial_ids_dc: set = DECODER_TRIAL_IDS,
     fs: float = 120.0,
     savepath: str = None,
+    skip_stuck=False
 ):
     """
     For each participant, plot their median distance trace for baseline and
@@ -1029,7 +1030,7 @@ def plot_participant_piecewise_diagnostics(
                 if trial["control_label"] != condition:
                     continue
                 for target in trial["targets"]:
-                    if target["flags"]["stuck"]:
+                    if target["flags"]["stuck"] and skip_stuck:
                         continue
                     dist = np.asarray(target["distance_trace"]["distance"])
                     if len(dist) == 0:
@@ -1052,9 +1053,9 @@ def plot_participant_piecewise_diagnostics(
             median_dist = np.median(dist_mat, axis=0)
 
             # ── Plot individual traces ────────────────────────────────────
-            # for trace in dist_traces:
-            #     ax.plot(t_common, trace, color=colour, lw=0.5, alpha=0.15,
-            #             label="_nolegend_")
+            for trace in dist_traces:
+                ax.plot(t_common, trace, color=colour, lw=0.5, alpha=0.15,
+                        label="_nolegend_")
 
             # ── Plot median ───────────────────────────────────────────────
             ax.plot(t_common, median_dist, color=colour, lw=2.5,
@@ -1122,6 +1123,7 @@ def plot_trial_progression_metrics(
     marker="o",
     markersize=8,
     savepath=None,
+    skip_stuck=False,
 ):
     METRIC_LABELS = {
         "steady_state_error": "Steady-state error (px)",
@@ -1151,7 +1153,8 @@ def plot_trial_progression_metrics(
                     n_total += 1
                     if targ.get("flags", {}).get("stuck"):
                         n_stuck += 1
-                        continue
+                        if skip_stuck:
+                            continue 
                     val = targ.get("metrics", {}).get(metric, np.nan)
                     if not np.isnan(val):
                         values.append(val)
@@ -1273,6 +1276,7 @@ def plot_trial_progression_metrics_suspicious_vs_naive(
     marker="o",
     markersize=8,
     savepath=None,
+    skip_stuck=False,
 ):
     """
     Same as plot_trial_progression_metrics but overlays naive vs suspicious
@@ -1314,7 +1318,8 @@ def plot_trial_progression_metrics_suspicious_vs_naive(
                         n_total += 1
                         if targ.get("flags", {}).get("stuck"):
                             n_stuck += 1
-                            continue
+                            if skip_stuck:
+                                continue
                         val = targ.get("metrics", {}).get(metric, np.nan)
                         if not np.isnan(val):
                             values.append(val)
@@ -1456,7 +1461,8 @@ def print_numerical_summary(main_participants=None, suspicious_participants=None
                            smooth_window: float = 0.5,
                            min_duration: float = 0.5,
                            min_start: float = 0.5,
-                           target_key: str = "targets"):
+                           target_key: str = "targets",
+                           skip_stuck: bool=False):
     """
     Prints a summary table of pursuit/settling metrics, one row per condition,
     followed by pairwise significance tests.
@@ -1541,7 +1547,7 @@ def print_numerical_summary(main_participants=None, suspicious_participants=None
             if trial.get("trial_id") not in trial_ids:
                 continue
             for targ in trial.get(target_key, []):
-                if targ.get("flags", {}).get("stuck"):
+                if targ.get("flags", {}).get("stuck") and skip_stuck:
                     continue
                 dist = np.asarray(targ["distance_trace"]["distance"])
                 if len(dist) == 0:
